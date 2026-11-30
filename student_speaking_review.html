@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Class Speaking Review</title>
+<style>
+:root{--navy:#17324d;--blue:#2d6cdf;--sky:#eaf3ff;--cream:#fffaf2;--green:#16845b;--red:#c43d3d;--ink:#1f2937;--muted:#667085;--card:#fff;--line:#dfe7ef}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#f6f9fc,#fffaf2);color:var(--ink);line-height:1.55}
+header{background:var(--navy);color:white;padding:36px 20px;text-align:center}header h1{margin:0 0 8px;font-size:clamp(28px,4vw,42px)}header p{margin:0;color:#dce9f7}
+main{max-width:1050px;margin:auto;padding:26px 18px 50px}.note{background:#fff3cd;border-left:5px solid #f2b51f;padding:14px 16px;border-radius:10px;margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(23,50,77,.08)}.name{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--navy)}.badge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sky);font-weight:700}.text{font-size:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:10px;padding:10px 14px;font-weight:650;cursor:pointer}button.listen{background:var(--blue);color:#fff}button.stop{background:#eef2f6;color:var(--navy)}button:hover{filter:brightness(.97)}
+section.quiz{margin-top:28px}.quiz h2{color:var(--navy)}.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:13px 0}.q p{font-weight:700;margin:0 0 10px}.choice{display:block;margin:7px 0;font-weight:400}.feedback{margin-top:10px;font-weight:650}.correct{color:var(--green)}.wrong{color:var(--red)}.quiz-actions{display:flex;gap:10px;margin-top:18px}.check{background:var(--green);color:#fff}.reset{background:#eef2f6;color:var(--navy)}#score{font-size:18px;font-weight:750;margin-top:16px}footer{text-align:center;color:var(--muted);padding:18px}
+</style>
+</head>
+<body>
+<header><h1>Speaking Review: Teach & Share</h1><p>Listen to your classmates, read their corrected texts, and test how carefully you listened.</p></header>
+<main>
+<div class="note"><strong>Teacher note:</strong> The texts below keep each student's original meaning while correcting grammar, word choice, and agreement for natural English.</div>
+<div class="grid">
+<article class="card"><h2 class="name"><span class="badge">W</span>Wender</h2><div class="text" id="wender">I am going to teach you how to make a new recipe: instant noodles. First, get a pan and put some water in it. Turn on the stove and bring the water to a boil. Put the noodles in the water and wait for three minutes. Add the seasoning, mix everything, and enjoy!</div><div class="actions"><button class="listen" onclick="speak('wender')">🔊 Listen</button><button class="stop" onclick="stopSpeech()">⏹ Stop</button></div></article>
+<article class="card"><h2 class="name"><span class="badge">J</span>Juliane</h2><div class="text" id="juliane">Hi, Ronaldo. In today’s class, I will teach you how to make fried potatoes. First, cut the potatoes. Then, put them in hot oil and fry them until they are golden. After that, remove them from the oil and put them on a plate. Finally, taste and enjoy the food!</div><div class="actions"><button class="listen" onclick="speak('juliane')">🔊 Listen</button><button class="stop" onclick="stopSpeech()">⏹ Stop</button></div></article>
+<article class="card"><h2 class="name"><span class="badge">C</span>Crislaine</h2><div class="text" id="crislaine">I would like to share an advantage of using cabotage for container transportation, and I would like to explain it through a real experience I had. A few years ago, I had my first contact with cabotage while I was working on the commercial team of a transportation company. I used to prepare quotations. One day, a regular customer asked me for a quotation for a long trip from Santos to Manaus. At that time, I did not know much about cabotage, so I first simulated the trip by truck. The cost was very high, and I realized it was not a good option. I talked to some colleagues and learned about cabotage. I also saw that, besides the high cost, transporting the container by truck involved a longer transit time. In that situation, cabotage was a great option to offer our customer, even though it was not necessarily the option that generated the highest profit for my company.</div><div class="actions"><button class="listen" onclick="speak('crislaine')">🔊 Listen</button><button class="stop" onclick="stopSpeech()">⏹ Stop</button></div></article>
+</div>
+<section class="quiz"><h2>How well do you know your classmates' texts?</h2><p>Answer without looking back if you can. There are 9 questions.</p>
+<div id="quiz"></div><div class="quiz-actions"><button class="check" onclick="checkQuiz()">Check my answers</button><button class="reset" onclick="resetQuiz()">Try again</button></div><div id="score"></div></section>
+</main><footer>Prepared for Ronaldo's English class • Interactive listening and comprehension practice</footer>
+<script>
+const questions=[
+{q:'1. What is Wender teaching the class to make?',a:['Fried potatoes','Instant noodles','Rice and beans'],c:1},
+{q:'2. How long does Wender say to wait after putting the noodles in the water?',a:['One minute','Three minutes','Ten minutes'],c:1},
+{q:'3. What does Wender add near the end?',a:['Seasoning','Sugar','Cheese'],c:0},
+{q:'4. According to Juliane, when should the potatoes be removed from the oil?',a:['When they are cold','When they are golden','Before the oil gets hot'],c:1},
+{q:'5. What does Juliane suggest doing after putting the potatoes on a plate?',a:['Taste and enjoy them','Boil them again','Add the noodles'],c:0},
+{q:'6. Which cooking method does Juliane explain?',a:['Baking','Boiling','Frying'],c:2},
+{q:'7. What route did Crislaine’s customer ask her to quote?',a:['Santos to Manaus','Manaus to Rio de Janeiro','Santos to Curitiba'],c:0},
+{q:'8. What transport option did Crislaine simulate first?',a:['Air freight','Truck transportation','Rail transportation'],c:1},
+{q:'9. Why did cabotage become an attractive alternative in Crislaine’s story?',a:['It offered a better solution considering cost and transit time','It guaranteed the highest profit for her company','The customer refused all road transportation'],c:0}
+];
+const quiz=document.getElementById('quiz');questions.forEach((x,i)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${x.q}</p>`+x.a.map((o,j)=>`<label class="choice"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')+`<div class="feedback" id="f${i}"></div>`;quiz.appendChild(d)});
+function speak(id){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(document.getElementById(id).innerText);u.lang='en-US';u.rate=.9;u.pitch=1;speechSynthesis.speak(u)}
+function stopSpeech(){speechSynthesis.cancel()}
+function checkQuiz(){let s=0;questions.forEach((x,i)=>{const picked=document.querySelector(`input[name=q${i}]:checked`);const f=document.getElementById('f'+i);if(!picked){f.className='feedback wrong';f.textContent='Please choose an answer.'}else if(+picked.value===x.c){s++;f.className='feedback correct';f.textContent='Correct!'}else{f.className='feedback wrong';f.textContent=`Not quite. Correct answer: ${x.a[x.c]}.`}});document.getElementById('score').textContent=`Score: ${s}/9 (${Math.round(s/9*100)}%)`}
+function resetQuiz(){document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>x.textContent='');document.getElementById('score').textContent='';stopSpeech()}
+</script>
+</body></html>
